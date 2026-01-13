@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Speise{% endblock %}
+
+{% block body %}
+    <h1>Speise</h1>
+
+    <table class="table">
+        <tbody>
+            <tr>
+                <th>Id</th>
+                <td>{{ speise.id }}</td>
+            </tr>
+            <tr>
+                <th>Kategorie</th>
+                <td>{{ speise.Kategorie }}</td>
+            </tr>
+            <tr>
+                <th>Allergene</th>
+                <td>{{ speise.Allergene }}</td>
+            </tr>
+            <tr>
+                <th>Preis</th>
+                <td>{{ speise.Preis }}</td>
+            </tr>
+            <tr>
+                <th>Beschreibung</th>
+                <td>{{ speise.Beschreibung }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_speise_index') }}">back to list</a>
+
+    <a href="{{ path('app_speise_edit', {'id': speise.id}) }}">edit</a>
+
+    {{ include('speise/_delete_form.html.twig') }}
+{% endblock %}

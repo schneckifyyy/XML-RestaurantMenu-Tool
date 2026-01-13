@@ -1,0 +1,15 @@
+{{ form_start(form) }}
+    <div class="form-grid">
+        {{ form_row(form.section) }}
+        {{ form_row(form.name) }}
+        {{ form_row(form.allergene) }}
+        {{ form_row(form.preis) }}
+        {{ form_row(form.beschreibung) }}
+    </div>
+
+    <div class="form-actions">
+        <button class="btn primary">{{ button_label|default('Speichern') }}</button>
+        <a class="btn" href="{{ path('app_menu_index') }}">Abbrechen</a>
+    </div>
+{{ form_end(form) }}
+

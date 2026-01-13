@@ -1,0 +1,13 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit Speise{% endblock %}
+
+{% block body %}
+    <h1>Edit Speise</h1>
+
+    {{ include('speise/_form.html.twig', {'button_label': 'Update'}) }}
+
+    <a href="{{ path('app_speise_index') }}">back to list</a>
+
+    {{ include('speise/_delete_form.html.twig') }}
+{% endblock %}

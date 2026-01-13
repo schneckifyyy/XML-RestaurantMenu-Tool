@@ -1,0 +1,11 @@
+{
+    "require": {
+        "phpdocumentor/shim": "^3.9",
+        "phpdocumentor/phpdocumentor": "^3.9"
+    },
+    "config": {
+        "allow-plugins": {
+            "phpdocumentor/shim": true
+        }
+    }
+}

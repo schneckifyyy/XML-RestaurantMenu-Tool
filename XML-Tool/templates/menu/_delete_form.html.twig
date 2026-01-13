@@ -1,0 +1,6 @@
+<form method="post" action="{{ path('app_menu_delete', {section: section, position: position, menu: menu|default('')}) }}" onsubmit="return confirm('Diesen Eintrag wirklich löschen?');">
+    <input type="hidden" name="_token" value="{{ csrf_token('delete_' ~ section ~ '_' ~ position) }}">
+    <input type="hidden" name="current_menu" value="{{ menu|default('') }}">
+    <button class="link-button" type="submit">Löschen</button>
+</form>
+

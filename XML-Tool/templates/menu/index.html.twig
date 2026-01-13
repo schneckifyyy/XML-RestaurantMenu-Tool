@@ -1,0 +1,146 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Speisekartenverwaltung{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <h1>Speisekartenverwaltung</h1>
+            <div class="menu-switcher">
+                <form method="get" action="{{ path('app_menu_index') }}">
+                    <label for="menu-select">Aktive Karte:</label>
+                    <select id="menu-select" name="menu" onchange="this.form.submit()">
+                        {% for menu in menus %}
+                            <option value="{{ menu.key }}" {% if menu.key == activeMenu %}selected{% endif %}>
+                                {{ menu.label }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                    <noscript>
+                        <button type="submit" class="btn">Wechseln</button>
+                    </noscript>
+                </form>
+            </div>
+        </div>
+        <div class="page-header-actions">
+            <a class="btn" href="{{ path('app_menu_download', {menu: activeMenu}) }}">Aktuelle Karte herunterladen</a>
+            <a class="btn primary" href="{{ path('app_menu_new', {menu: activeMenu}) }}">Neuer Eintrag</a>
+        </div>
+    </div>
+
+    <section class="menu-management">
+        <h2>Menüs verwalten</h2>
+
+        <div class="menu-management-grid">
+            <div class="card">
+                <h3>Neues Menü aus Vorlage erstellen</h3>
+                <form method="post" action="{{ path('app_menu_create_from_template') }}">
+                    <input type="hidden" name="current_menu" value="{{ activeMenu }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('create_menu') }}">
+                    <label for="new_menu_name">Neuer Menüname (Dateiname):</label>
+                    <input type="text" id="new_menu_name" name="new_menu_name" required placeholder="z.B. nijo-abendkarte">
+                    <button type="submit" class="btn primary">Erstellen</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Menü hochladen</h3>
+                <form method="post" action="{{ path('app_menu_upload') }}" enctype="multipart/form-data">
+                    <input type="hidden" name="current_menu" value="{{ activeMenu }}">
+                    <input type="hidden" name="_token" value="{{ csrf_token('upload_menu') }}">
+                    <label for="menu_name">Menüname (optional, Dateiname wird sonst verwendet):</label>
+                    <input type="text" id="menu_name" name="menu_name" placeholder="z.B. nijo-mittagskarte">
+
+                    <div class="file-input" data-controller="file-input">
+                        <label for="menu_file" class="custom-file-upload">
+                            <span data-file-input-target="labelText">Datei auswählen</span>
+                        </label>
+                        <input
+                            type="file"
+                            id="menu_file"
+                            name="menu_file"
+                            accept=".xml"
+                            required
+                            data-file-input-target="input"
+                            data-action="change->file-input#update"
+                        >
+                    </div>
+
+                    <button type="submit" class="btn primary">Hochladen</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h3>Aktuelles Menü löschen</h3>
+                {% if activeMenu %}
+                    <form method="post" action="{{ path('app_menu_delete_menu') }}" onsubmit="return confirm('Dieses Menü wirklich löschen?');">
+                        <input type="hidden" name="current_menu" value="{{ activeMenu }}">
+                        <input type="hidden" name="_token" value="{{ csrf_token('delete_menu') }}">
+                        <p>Menü: <strong>{{ activeMenu }}</strong></p>
+                        <button type="submit" class="btn danger">Menü löschen</button>
+                    </form>
+                {% else %}
+                    <p>Kein Menü ausgewählt.</p>
+                {% endif %}
+            </div>
+        </div>
+    </section>
+
+    <div data-controller="menu-sections">
+        <div class="menu-sections-toolbar">
+            <button type="button" class="btn" data-action="click->menu-sections#expandAll">Alle ausklappen</button>
+            <button type="button" class="btn" data-action="click->menu-sections#collapseAll">Alle einklappen</button>
+        </div>
+
+        {% for section in sections %}
+        <section class="menu-section" data-controller="menu-section">
+            <header class="menu-section-header" data-action="click->menu-section#toggle">
+                <button type="button" class="menu-section-toggle">
+                    <span class="menu-section-toggle-icon" data-menu-section-target="icon">−</span>
+                    <span class="menu-section-title">{{ section.name }}</span>
+                </button>
+                <span class="tag">{{ section.item_tag }}</span>
+            </header>
+
+            <div class="menu-section-body" data-menu-section-target="body">
+                {% if section.items is empty %}
+                    <p class="empty-hint">Noch keine Einträge vorhanden.</p>
+                {% else %}
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Name</th>
+                                <th>Allergene</th>
+                                <th>Preis</th>
+                                <th>Beschreibung</th>
+                                <th class="table-actions">Aktionen</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for item in section.items %}
+                                <tr>
+                                    <td>{{ loop.index }}</td>
+                                    <td>{{ item.name }}</td>
+                                    <td>{{ item.allergene ?: '—' }}</td>
+                                    <td>{{ item.preis }}</td>
+                                    <td>{{ item.beschreibung ?: '—' }}</td>
+                                    <td class="table-actions">
+                                        <a class="link-button" href="{{ path('app_menu_edit', {section: section.name, position: item.position, menu: activeMenu}) }}">Bearbeiten</a>
+                                        {{ include('menu/_delete_form.html.twig', {section: section.name, position: item.position, menu: activeMenu}) }}
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                {% endif %}
+            </div>
+        </section>
+        {% else %}
+            <p class="empty-hint">Keine Abschnitte gefunden.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
+

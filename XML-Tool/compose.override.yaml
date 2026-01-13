@@ -1,0 +1,23 @@
+
+services:
+  app:
+    ports:
+      - "8081:80"
+    environment:
+      APP_ENV: ${APP_ENV:-prod}
+      APP_DEBUG: 1
+    # Mount only source & template files so that the vendor directory
+    # installed in the image is not hidden by a bind-mount.
+    volumes:
+      - ./public:/var/www/html/public:rw,cached
+      - ./src:/var/www/html/src:rw,cached
+      - ./templates:/var/www/html/templates:rw,cached
+      - ./assets:/var/www/html/assets:rw,cached
+      - ./translations:/var/www/html/translations:rw,cached
+      - ./var/menus:/var/www/html/var/menus:rw,cached
+
+###> doctrine/doctrine-bundle ###
+  database:
+    ports:
+      - "5432"
+###< doctrine/doctrine-bundle ###

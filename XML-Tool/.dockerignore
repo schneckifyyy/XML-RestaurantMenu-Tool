@@ -1,0 +1,11 @@
+vendor/
+var/cache/
+var/log/
+node_modules/
+*.env.local
+.git
+.gitignore
+.idea
+.vscode
+.env.test
+

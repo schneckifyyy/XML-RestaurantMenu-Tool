@@ -1,0 +1,16 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Eintrag bearbeiten{% endblock %}
+
+{% block body %}
+    <div class="page-header">
+        <div>
+            <p class="eyebrow">Menüeintrag</p>
+            <h1>Eintrag bearbeiten</h1>
+            <p class="subtitle">Abschnitt {{ section }} · Position {{ position + 1 }}</p>
+        </div>
+    </div>
+
+    {{ include('menu/_form.html.twig', {form: form, button_label: 'Änderungen speichern'}) }}
+{% endblock %}
+

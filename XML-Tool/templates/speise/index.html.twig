@@ -1,0 +1,41 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Speise index{% endblock %}
+
+{% block body %}
+    <h1>Speise index</h1>
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Id</th>
+                <th>Kategorie</th>
+                <th>Allergene</th>
+                <th>Preis</th>
+                <th>Beschreibung</th>
+                <th>actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for speise in speises %}
+            <tr>
+                <td>{{ speise.id }}</td>
+                <td>{{ speise.Kategorie }}</td>
+                <td>{{ speise.Allergene }}</td>
+                <td>{{ speise.Preis }}</td>
+                <td>{{ speise.Beschreibung }}</td>
+                <td>
+                    <a href="{{ path('app_speise_show', {'id': speise.id}) }}">show</a>
+                    <a href="{{ path('app_speise_edit', {'id': speise.id}) }}">edit</a>
+                </td>
+            </tr>
+        {% else %}
+            <tr>
+                <td colspan="6">no records found</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <a href="{{ path('app_speise_new') }}">Create new</a>
+{% endblock %}
